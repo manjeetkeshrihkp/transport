@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NestStation - Railway Family Accommodation Manager</title>
+    <!-- Google Font: Outfit (warm, rounded, professional) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i data-lucide="baby"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>NestStation</h1>
+                        <span>Family Lounge Portal</span>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-tab="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-btn" data-tab="check-in">
+                    <i data-lucide="user-plus"></i>
+                    <span>New Check-In</span>
+                </button>
+                <button class="nav-btn" data-tab="active-stays">
+                    <i data-lucide="hotel"></i>
+                    <span>Active Stays</span>
+                    <span class="badge" id="active-stays-badge">0</span>
+                </button>
+                <button class="nav-btn" data-tab="support">
+                    <i data-lucide="hand-helping"></i>
+                    <span>Service & Supplies</span>
+                    <span class="badge alert-badge" id="alerts-badge">0</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="station-badge">
+                    <i data-lucide="map-pin"></i>
+                    <div class="station-info">
+                        <strong>New Delhi (NDLS)</strong>
+                        <span>Platform 1 Lounge</span>
+                    </div>
+                </div>
+                <div class="system-time">
+                    <i data-lucide="clock"></i>
+                    <span id="current-time">18:00:00</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Mobile Header (Visible on Mobile Only) -->
+            <div class="mobile-header">
+                <div class="mobile-logo">
+                    <div class="mobile-logo-icon">
+                        <i data-lucide="baby"></i>
+                    </div>
+                    <span>NestStation</span>
+                </div>
+                <div class="mobile-station-info">
+                    <i data-lucide="map-pin"></i>
+                    <span>NDLS Platform 1</span>
+                </div>
+            </div>
+
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-welcome">
+                    <h2>Welcome back, Desk Operator</h2>
+                    <p>Manage railway accommodation & care services for arriving parents.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="action-btn-primary" onclick="switchTab('check-in')">
+                        <i data-lucide="plus"></i>
+                        <span>Register Family</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-body">
+                
+                <!-- 1. DASHBOARD VIEW -->
+                <section id="dashboard-view" class="tab-content active">
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon icon-peach">
+                                <i data-lucide="home"></i>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-label">Total Rooms/Pods</span>
+                                <h3 class="stat-value" id="stat-total">12</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon icon-green">
+                                <i data-lucide="check-circle-2"></i>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-label">Available Now</span>
+                                <h3 class="stat-value text-green" id="stat-available">12</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon icon-orange">
+                                <i data-lucide="user-check"></i>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-label">Occupied Spaces</span>
+                                <h3 class="stat-value text-orange" id="stat-occupied">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon icon-blue">
+                                <i data-lucide="heart-handshake"></i>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-label">Assisted Families (Today)</span>
+                                <h3 class="stat-value text-blue" id="stat-served">15</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Lounge Layout Map & Active Request List -->
+                    <div class="dashboard-split">
+                        <div class="card layout-map-card">
+                            <div class="card-header">
+                                <h3>Lounge Map & Live Room Status</h3>
+                                <div class="legend">
+                                    <span class="legend-item"><span class="dot available"></span> Available</span>
+                                    <span class="legend-item"><span class="dot occupied"></span> Occupied</span>
+                                    <span class="legend-item"><span class="dot cleaning"></span> Cleaning</span>
+                                </div>
+                            </div>
+                            <div class="room-grid" id="rooms-grid">
+                                <!-- Dynamic Rooms Rendered via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Sidebar Actions List -->
+                        <div class="card live-alerts-card">
+                            <div class="card-header">
+                                <h3>Active Service Requests</h3>
+                                <span class="badge alert-badge" id="requests-count">0 Pending</span>
+                            </div>
+                            <div class="alerts-stream" id="alerts-stream">
+                                <!-- Dynamic Requests Rendered via JS -->
+                                <div class="empty-state">
+                                    <i data-lucide="check-circle"></i>
+                                    <p>All requested amenities are delivered. Lounge operating smoothly!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. CHECK-IN FORM VIEW -->
+                <section id="check-in-view" class="tab-content">
+                    <div class="card form-card">
+                        <div class="form-title-group">
+                            <div class="form-title-icon">
+                                <i data-lucide="clipboard-list"></i>
+                            </div>
+                            <div>
+                                <h3>New Parent & Infant Registration</h3>
+                                <p>Register ticketed arriving parents for short-term accommodation & nursery services.</p>
+                            </div>
+                        </div>
+
+                        <form id="checkin-form" class="checkin-form">
+                            <div class="form-grid">
+                                <!-- Parent Name -->
+                                <div class="form-group">
+                                    <label for="parentName"><i data-lucide="user"></i> Parent's Full Name</label>
+                                    <input type="text" id="parentName" placeholder="e.g. Priyanjali Sharma" required>
+                                </div>
+
+                                <!-- Contact Number -->
+                                <div class="form-group">
+                                    <label for="contactNo"><i data-lucide="phone"></i> Contact Number</label>
+                                    <input type="tel" id="contactNo" placeholder="e.g. 9876543210" pattern="[0-9]{10}" required>
+                                </div>
+
+                                <!-- Ticket PNR -->
+                                <div class="form-group">
+                                    <label for="pnrNo"><i data-lucide="ticket"></i> Ticket PNR / Train Number</label>
+                                    <input type="text" id="pnrNo" placeholder="e.g. 2345678901 / Train 12002" required>
+                                </div>
+
+                                <!-- Number of Infants/Children -->
+                                <div class="form-group">
+                                    <label for="childrenCount"><i data-lucide="baby"></i> Number of Infants (Age 0-3)</label>
+                                    <select id="childrenCount" required>
+                                        <option value="1">1 Infant</option>
+                                        <option value="2">2 Infants</option>
+                                        <option value="3">3+ Infants</option>
+                                    </select>
+                                </div>
+
+                                <!-- Duration of Stay -->
+                                <div class="form-group">
+                                    <label for="stayDuration"><i data-lucide="hourglass"></i> Planned Stay Duration</label>
+                                    <select id="stayDuration" required>
+                                        <option value="1">1 Hour (Short Transit)</option>
+                                        <option value="2" selected>2 Hours (Standard Connection)</option>
+                                        <option value="4">4 Hours (Extended Layover)</option>
+                                        <option value="8">8 Hours (Train Delay Accommodation)</option>
+                                    </select>
+                                </div>
+
+                                <!-- Accomodation Preference -->
+                                <div class="form-group">
+                                    <label for="roomTypePreference"><i data-lucide="door-open"></i> Accommodation Class</label>
+                                    <select id="roomTypePreference" required>
+                                        <option value="Resting Pod">Resting Pod (Solo Quiet Space)</option>
+                                        <option value="Baby Feeding Cabin">Baby Feeding Cabin (Nursing/Pumping Space)</option>
+                                        <option value="Family Suite">Family Suite (Large crib space & beds)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Amenities Checkboxes -->
+                            <div class="form-section-header">
+                                <h4>Request Immediate Care Items</h4>
+                                <p>These items will be delivered directly to the assigned accommodation room upon arrival.</p>
+                            </div>
+                            
+                            <div class="amenities-selection">
+                                <label class="amenity-checkbox">
+                                    <input type="checkbox" value="Crib / Baby Cot" class="amenity-item">
+                                    <div class="checkbox-box">
+                                        <i data-lucide="box"></i>
+                                        <span>Crib / Baby Cot</span>
+                                    </div>
+                                </label>
+                                <label class="amenity-checkbox">
+                                    <input type="checkbox" value="Feeding Bottle Warmer" class="amenity-item">
+                                    <div class="checkbox-box">
+                                        <i data-lucide="thermometer"></i>
+                                        <span>Bottle Warmer</span>
+                                    </div>
+                                </label>
+                                <label class="amenity-checkbox">
+                                    <input type="checkbox" value="Baby Formula & Hot Water" class="amenity-item">
+                                    <div class="checkbox-box">
+                                        <i data-lucide="milky"></i>
+                                        <span>Formula & Hot Water</span>
+                                    </div>
+                                </label>
+                                <label class="amenity-checkbox">
+                                    <input type="checkbox" value="Diapering Kit (Diapers + Wipes)" class="amenity-item">
+                                    <div class="checkbox-box">
+                                        <i data-lucide="smile"></i>
+                                        <span>Diaper Kit</span>
+                                    </div>
+                                </label>
+                                <label class="amenity-checkbox">
+                                    <input type="checkbox" value="Baby Stroller" class="amenity-item">
+                                    <div class="checkbox-box">
+                                        <i data-lucide="car"></i>
+                                        <span>Stroller</span>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="reset" class="btn-secondary">Clear Form</button>
+                                <button type="submit" class="btn-primary">
+                                    <i data-lucide="check-circle-2"></i>
+                                    <span>Allocate Room & Check-In</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- 3. ACTIVE STAYS BOARD -->
+                <section id="active-stays-view" class="tab-content">
+                    <div class="section-header-row">
+                        <h3>Active Accommodation Board</h3>
+                        <p>Track live occupied rooms, stay count-downs, and trigger room service actions.</p>
+                    </div>
+
+                    <div class="active-stays-container" id="active-stays-list">
+                        <!-- Dynamic Stay Cards Rendered via JS -->
+                        <div class="empty-state-large">
+                            <div class="empty-icon-circle">
+                                <i data-lucide="home"></i>
+                            </div>
+                            <h3>No Active Families Currently Registered</h3>
+                            <p>To check in families, use the "New Check-In" portal or click an available pod in the dashboard room grid.</p>
+                            <button class="btn-primary" onclick="switchTab('check-in')">Go to Check-In Form</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. SERVICES & SUPPLIES DESK -->
+                <section id="support-view" class="tab-content">
+                    <div class="support-split">
+                        <!-- Inventory Panel -->
+                        <div class="card inventory-card">
+                            <div class="card-header">
+                                <h3>Lounge Supplies & Care Inventory</h3>
+                                <span class="badge text-green bg-green-light">Fully Stocked</span>
+                            </div>
+                            <div class="inventory-grid">
+                                <div class="inventory-item">
+                                    <div class="inv-head">
+                                        <span class="inv-name">Newborn Diaper Kits</span>
+                                        <span class="inv-qty">45 Units</span>
+                                    </div>
+                                    <div class="progress-bar-bg"><div class="progress-bar-fill bg-green" style="width: 85%"></div></div>
+                                </div>
+                                <div class="inventory-item">
+                                    <div class="inv-head">
+                                        <span class="inv-name">Lactogen Formula Packs</span>
+                                        <span class="inv-qty">18 Units</span>
+                                    </div>
+                                    <div class="progress-bar-bg"><div class="progress-bar-fill bg-orange" style="width: 48%"></div></div>
+                                </div>
+                                <div class="inventory-item">
+                                    <div class="inv-head">
+                                        <span class="inv-name">Sanitized Strollers</span>
+                                        <span class="inv-qty">6/8 Available</span>
+                                    </div>
+                                    <div class="progress-bar-bg"><div class="progress-bar-fill bg-green" style="width: 75%"></div></div>
+                                </div>
+                                <div class="inventory-item">
+                                    <div class="inv-head">
+                                        <span class="inv-name">Baby Cots / Cribs</span>
+                                        <span class="inv-qty">10/12 Available</span>
+                                    </div>
+                                    <div class="progress-bar-bg"><div class="progress-bar-fill bg-green" style="width: 83%"></div></div>
+                                </div>
+                                <div class="inventory-item">
+                                    <div class="inv-head">
+                                        <span class="inv-name">Nursery Wet Wipes</span>
+                                        <span class="inv-qty">62 Packs</span>
+                                    </div>
+                                    <div class="progress-bar-bg"><div class="progress-bar-fill bg-green" style="width: 90%"></div></div>
+                                </div>
+                            </div>
+                            <button class="btn-outline" style="margin-top: 1.5rem; width: 100%;">
+                                <i data-lucide="package-plus"></i> Request Stock Replenishment
+                            </button>
+                        </div>
+
+                        <!-- Amenities Request Log -->
+                        <div class="card request-log-card">
+                            <div class="card-header">
+                                <h3>Amenities Delivery & Lounge Service Log</h3>
+                                <button class="btn-small-primary" onclick="openManualRequestModal()">
+                                    <i data-lucide="plus"></i> Log Request
+                                </button>
+                            </div>
+                            <div class="table-container">
+                                <table class="request-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Room / Location</th>
+                                            <th>Care Item Requested</th>
+                                            <th>Requested Time</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="request-log-body">
+                                        <!-- Dynamic Table Rows Rendered via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL: MANUAL REQUEST / SERVICE TRIGGER -->
+    <div id="service-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Request Care Supplies</h3>
+                <button class="modal-close-btn" onclick="closeServiceModal()"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="service-request-form">
+                    <input type="hidden" id="modal-room-id">
+                    
+                    <div class="form-group">
+                        <label for="modal-room-label">Location / Room Number</label>
+                        <input type="text" id="modal-room-label" readonly class="input-readonly">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modal-amenity-select">Select Care Supplies needed</label>
+                        <select id="modal-amenity-select" required>
+                            <option value="Diapering Kit (Diapers + Wipes)">Diapering Kit (Diapers + Wipes)</option>
+                            <option value="Baby Formula & Hot Water">Baby Formula & Hot Water</option>
+                            <option value="Feeding Bottle Warmer">Feeding Bottle Warmer</option>
+                            <option value="Fresh Sanitized Bed Linens">Fresh Sanitized Bed Linens</option>
+                            <option value="Quiet Stroller Request">Quiet Stroller Request</option>
+                            <option value="Nursery Toy Box & Baby Books">Nursery Toy Box & Baby Books</option>
+                            <option value="Emergency Pediatric First Aid Kit">Emergency Pediatric First Aid Kit</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions" style="margin-top: 2rem;">
+                        <button type="button" class="btn-secondary" onclick="closeServiceModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Dispatch to Room</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: CHECK-OUT CONFIRMATION -->
+    <div id="checkout-modal" class="modal-overlay">
+        <div class="modal-card checkout-modal-card">
+            <div class="modal-header">
+                <h3>Family Room Check-Out Summary</h3>
+                <button class="modal-close-btn" onclick="closeCheckoutModal()"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="checkout-summary-box">
+                    <div class="summary-header">
+                        <i data-lucide="door-closed"></i>
+                        <h4 id="checkout-room-id">Room B2</h4>
+                        <span id="checkout-room-type">Baby Feeding Cabin</span>
+                    </div>
+                    <div class="summary-details">
+                        <div class="summary-row">
+                            <span>Parent Checked-In:</span>
+                            <strong id="checkout-parent-name">Ananya Sen</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>PNR / Train Details:</span>
+                            <strong id="checkout-pnr">4321098765</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Total Duration of Stay:</span>
+                            <strong id="checkout-duration">2 Hours</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Supplies Provided:</span>
+                            <strong id="checkout-supplies" style="font-weight: normal; font-size: 0.9rem;">Crib, Bottle Warmer</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkout-feedback-card">
+                    <label class="feedback-heading">Did they leave feedback?</label>
+                    <div class="feedback-ratings">
+                        <button class="rating-btn" onclick="setRating(1)">😞</button>
+                        <button class="rating-btn" onclick="setRating(2)">😐</button>
+                        <button class="rating-btn" onclick="setRating(3)">🙂</button>
+                        <button class="rating-btn active" onclick="setRating(4)">😊</button>
+                        <button class="rating-btn" onclick="setRating(5)">💖</button>
+                    </div>
+                    <textarea id="checkout-feedback-notes" placeholder="Optional notes... e.g. parent appreciated bottle warmer service."></textarea>
+                </div>
+
+                <div class="form-actions" style="margin-top: 1.5rem;">
+                    <button type="button" class="btn-secondary" onclick="closeCheckoutModal()">Cancel</button>
+                    <button type="button" class="btn-primary bg-red-button" onclick="confirmCheckOut()">
+                        <i data-lucide="log-out"></i> Complete Checkout & Clean Room
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">
+        <i data-lucide="info" id="toast-icon"></i>
+        <span id="toast-message">Notification message</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
